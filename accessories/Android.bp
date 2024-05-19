@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "vendor.lineage.accessories-service.xiaomi-sm8150",
+    defaults: [
+        "hidl_defaults",
+        "vendor.lineage.accessories-support-ndk-defaults",
+    ],
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.lineage.accessories-service.xiaomi-sm8150.rc"],
+    vintf_fragments: ["vendor.lineage.accessories-service.xiaomi-sm8150.xml"],
+    srcs: [
+        "MiPad5Keyboard.cpp",
+        "SysfsPoller.cpp",
+        "XiaomiSmartPen.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+    ],
+}
