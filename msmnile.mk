@@ -273,6 +273,11 @@ PRODUCT_PACKAGES += \
     TelephonyOverlayCommon \
     WifiResourcesOverlayCommon
 
+ifeq ($(TARGET_HAS_UDFPS),true)
+PRODUCT_PACKAGES += \
+    FrameworkResOverlayCommonUdfps
+endif
+
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Partitions
