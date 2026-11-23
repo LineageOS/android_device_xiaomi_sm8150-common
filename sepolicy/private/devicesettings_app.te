@@ -1,5 +1,4 @@
-type devicesettings_app, domain;
-typeattribute devicesettings_app mlstrustedsubject;
+typeattribute devicesettings_app coredomain, mlstrustedsubject;
 
 app_domain(devicesettings_app)
 

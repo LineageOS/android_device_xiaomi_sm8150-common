@@ -1,0 +1,2 @@
+# Allow XiaomiParts to write to sysfs_thermal
+allow devicesettings_app sysfs_thermal:file w_file_perms;
