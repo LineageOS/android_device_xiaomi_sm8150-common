@@ -40,6 +40,4 @@ public class Constants {
     public static final String OPEN_CAMERA_STATE = "1";
 
     public static final String FRONT_CAMERA_ID = "1";
-
-    public static final String POPUP_SOUND_PATH = "/system_ext/media/audio/ui/";
 }

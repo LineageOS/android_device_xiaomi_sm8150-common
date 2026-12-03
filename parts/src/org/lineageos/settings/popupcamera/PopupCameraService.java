@@ -26,8 +26,6 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.hardware.camera2.CameraManager;
-import android.media.AudioAttributes;
-import android.media.SoundPool;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Message;
@@ -42,7 +40,6 @@ import androidx.appcompat.app.AlertDialog;
 
 import org.lineageos.settings.R;
 import org.lineageos.settings.sensors.SensorsUtils;
-import org.lineageos.settings.utils.FileUtils;
 
 import vendor.xiaomi.hardware.motor.V1_0.IMotor;
 import vendor.xiaomi.hardware.motor.V1_0.IMotorCallback;
@@ -65,15 +62,8 @@ public class PopupCameraService extends Service implements Handler.Callback {
     private boolean mMotorCalibrating = false;
     private boolean mErrorDialogShowing;
 
-    private PopupCameraPreferences mPopupCameraPreferences;
-
     private SensorManager mSensorManager;
     private Sensor mFreeFallSensor;
-
-    private int[] mSounds;
-    private SoundPool mSoundPool;
-
-    private String[] mLightNodes;
 
     private IMotorCallback mMotorCallback = new IMotorCallback.Stub() {
         @Override
@@ -158,24 +148,6 @@ public class PopupCameraService extends Service implements Handler.Callback {
 
         mSensorManager = getSystemService(SensorManager.class);
         mFreeFallSensor = SensorsUtils.getSensor(mSensorManager, "xiaomi.sensor.free_fall");
-
-        mPopupCameraPreferences = new PopupCameraPreferences(this);
-
-        mSoundPool = new SoundPool.Builder()
-                .setMaxStreams(1)
-                .setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .setFlags(AudioAttributes.FLAG_AUDIBILITY_ENFORCED)
-                        .build())
-                .build();
-        String[] soundNames = getResources().getStringArray(R.array.popupcamera_effects_names);
-        mSounds = new int[soundNames.length];
-        for (int i = 0; i < soundNames.length; i++) {
-            mSounds[i] = mSoundPool.load(Constants.POPUP_SOUND_PATH + soundNames[i], 1);
-        }
-
-        mLightNodes = getResources().getStringArray(R.array.popupcamera_light_nodes);
 
         IMotor motor = getMotor();
         if (motor == null) {
@@ -270,15 +242,11 @@ public class PopupCameraService extends Service implements Handler.Callback {
                 if (cameraState.equals(Constants.OPEN_CAMERA_STATE) &&
                         (status == Constants.MOTOR_STATUS_TAKEBACK_OK ||
                          status == Constants.MOTOR_STATUS_CALIB_OK)) {
-                    lightUp();
-                    playSoundEffect(Constants.OPEN_CAMERA_STATE);
                     motor.popupMotor(1);
                     mSensorManager.registerListener(mFreeFallListener, mFreeFallSensor,
                             SensorManager.SENSOR_DELAY_NORMAL);
                 } else if (cameraState.equals(Constants.CLOSE_CAMERA_STATE) &&
                         status == Constants.MOTOR_STATUS_POPUP_OK) {
-                    lightUp();
-                    playSoundEffect(Constants.CLOSE_CAMERA_STATE);
                     motor.takebackMotor(1);
                     mSensorManager.unregisterListener(mFreeFallListener, mFreeFallSensor);
                 } else {
@@ -310,20 +278,6 @@ public class PopupCameraService extends Service implements Handler.Callback {
             }, 100);
         } else {
             mHandler.post(r);
-        }
-    }
-
-    private void lightUp() {
-        if (mPopupCameraPreferences.isLedAllowed()) {
-            for (String node : mLightNodes) {
-                FileUtils.writeLine(node, "180");
-            }
-
-            mHandler.postDelayed(() -> {
-                for (String node : mLightNodes) {
-                    FileUtils.writeLine(node, "0");
-                }
-            }, 1000);
         }
     }
 
@@ -384,16 +338,6 @@ public class PopupCameraService extends Service implements Handler.Callback {
                 }
             });
         });
-    }
-
-    private void playSoundEffect(String state) {
-        int soundEffect = Integer.parseInt(mPopupCameraPreferences.getSoundEffect());
-        if (soundEffect != -1) {
-            if (state.equals(Constants.CLOSE_CAMERA_STATE)) {
-                soundEffect++;
-            }
-            mSoundPool.play(mSounds[soundEffect], 1.0f, 1.0f, 0, 0, 1.0f);
-        }
     }
 
     public void goBackHome() {
