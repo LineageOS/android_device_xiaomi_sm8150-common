@@ -16,6 +16,24 @@
       "message": "Drop the overlay as well.",
       "revId": "7db9794123aae3e4e3d88988c71c52b3ea438cd1",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0213bb52_8b1f64f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26349
+      },
+      "writtenOn": "2026-12-03T12:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10090310_f9996f48",
+      "revId": "7db9794123aae3e4e3d88988c71c52b3ea438cd1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
