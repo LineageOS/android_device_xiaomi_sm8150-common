@@ -225,6 +225,9 @@ DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest.xml
 ifeq ($(TARGET_HAS_FM),true)
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest_fm.xml
 endif
+ifeq ($(TARGET_HAS_UDFPS),true)
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest_udfps.xml
+endif
 ifneq ($(TARGET_IS_TABLET),true)
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest_phone.xml
 endif
