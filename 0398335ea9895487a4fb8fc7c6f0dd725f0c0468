@@ -16,6 +16,23 @@
       "message": "We\u0027re missing kernel changes?",
       "revId": "0398335ea9895487a4fb8fc7c6f0dd725f0c0468",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41f01a8_e7ea2e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-09T23:46:39Z",
+      "side": 1,
+      "message": "Moving to 24.0",
+      "revId": "0398335ea9895487a4fb8fc7c6f0dd725f0c0468",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
