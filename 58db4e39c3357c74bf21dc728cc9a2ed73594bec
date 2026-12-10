@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0570ecf2_d4c82c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-10T00:44:28Z",
+      "side": 1,
+      "message": "This is the brightness device, light HAL doesn\u0027t need to control it, hwcomposer use `panel0-backlight`",
+      "revId": "58db4e39c3357c74bf21dc728cc9a2ed73594bec",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
