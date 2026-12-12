@@ -16,6 +16,23 @@
       "message": "Works on nabu",
       "revId": "8da0510df7dfcba60e3fd0eab045c6496ab82fd1",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddd9346_75352cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-12T01:47:53Z",
+      "side": 1,
+      "message": "Have you tried pulling the vendor blobs from sweet_k6a like oneplus sm8150?",
+      "revId": "8da0510df7dfcba60e3fd0eab045c6496ab82fd1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
