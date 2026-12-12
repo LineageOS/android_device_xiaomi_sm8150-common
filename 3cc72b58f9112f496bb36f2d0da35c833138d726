@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b91aea_eb6509d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-12T01:44:16Z",
+      "side": 1,
+      "message": "This should go in device/qcom/sepolicy_vndr/legacy-um",
+      "revId": "3cc72b58f9112f496bb36f2d0da35c833138d726",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
