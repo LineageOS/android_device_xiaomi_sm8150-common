@@ -35,6 +35,7 @@ genfscon sysfs /devices/platform/soc/884000.i2c/i2c-6/6-0066/power_supply/bq2597
 genfscon sysfs /devices/platform/soc/888000.i2c/i2c-4/4-0055/power_supply/bms                       u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/888000.i2c/i2c-4/4-0055/verify_digest                          u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/888000.i2c/i2c-5/5-003b/power_supply/idt                       u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/890000.i2c/i2c-0/0-003b/power_supply/idt u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/888000.i2c/i2c-5/5-0055/power_supply/lionsemi                  u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/888000.i2c/i2c-5/5-0061/power_supply/rx1619                    u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/88c000.i2c/i2c-6/6-002a/power_supply/cp_wdog                   u:object_r:sysfs_battery_supply:s0
