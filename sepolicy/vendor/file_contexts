@@ -21,13 +21,9 @@
 # Camera motor
 /dev/drv8846_dev                                                                                    u:object_r:motor_device:s0
 /dev/ti-drv8846                                                                                     u:object_r:motor_device:s0
-/vendor/bin/hw/vendor\.xiaomi\.hardware\.motor@1.0-service                                          u:object_r:hal_motor_default_exec:s0
 
 # Charger
 /vendor/bin/batterysecret                                                                           u:object_r:vendor_batterysecret_exec:s0
-
-# Fingerprint
-/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi                           u:object_r:hal_fingerprint_default_exec:s0
 
 # Fingerprint - devices
 /dev/goodix_fp                                                                                      u:object_r:fingerprint_device:s0
@@ -52,9 +48,6 @@
 # LED
 /sys/devices/platform/soc/[a-z0-9]+.qcom,spmi/spmi-[0-9]+/spmi[0-9]+-[0-9]+/[a-z0-9]+.qcom,spmi:qcom,[a-z0-9]+@[0-9]+:qcom,leds@[a-z0-9]+/leds(/.*)?    u:object_r:sysfs_leds:s0
 /sys/devices/platform/soc/[a-z0-9]+.i2c/i2c-[0-9]+/[0-9]+-[0-9]+/leds(/.*)?                         u:object_r:sysfs_leds:s0
-
-# Mlipay
-/vendor/bin/mlipayd@1\.1                                                                            u:object_r:hal_mlipay_default_exec:s0
 
 # Persist subsystem
 /mnt/vendor/persist/subsys(/.*)?                                                                    u:object_r:vendor_persist_subsys_file:s0

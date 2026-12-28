@@ -25,6 +25,10 @@ allow vendor_mi_thermald vendor_sysfs_graphics:file rw_file_perms;
 allow vendor_mi_thermald vendor_sysfs_kgsl:dir r_dir_perms;
 allow vendor_mi_thermald vendor_sysfs_kgsl:file rw_file_perms;
 
+# Allow read/write to sysfs_backlight
+allow vendor_mi_thermald sysfs_backlight:dir r_dir_perms;
+allow vendor_mi_thermald sysfs_backlight:file rw_file_perms;
+
 # Allow read/write to sysfs_leds
 allow vendor_mi_thermald sysfs_leds:dir r_dir_perms;
 allow vendor_mi_thermald sysfs_leds:file rw_file_perms;
