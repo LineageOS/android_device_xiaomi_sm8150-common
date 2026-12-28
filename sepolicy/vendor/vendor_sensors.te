@@ -1,2 +1,3 @@
 # Allow sensors to access backlight sysfs state
+r_dir_file(vendor_sensors, sysfs_backlight)
 r_dir_file(vendor_sensors, vendor_sysfs_graphics)

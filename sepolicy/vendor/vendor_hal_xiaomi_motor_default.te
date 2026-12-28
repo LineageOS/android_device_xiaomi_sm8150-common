@@ -1,0 +1,15 @@
+hal_client_domain(cameraserver, vendor_hal_xiaomi_motor)
+
+# Allow vendor_hal_xiaomi_motor_default to read and write to the motor and hall devices
+allow vendor_hal_xiaomi_motor_default hall_device:chr_file rw_file_perms;
+allow vendor_hal_xiaomi_motor_default motor_device:chr_file rw_file_perms;
+
+# Allow vendor_hal_xiaomi_motor_default to read and write to persist sensors files
+allow vendor_hal_xiaomi_motor_default vendor_persist_sensors_file:dir rw_dir_perms;
+allow vendor_hal_xiaomi_motor_default vendor_persist_sensors_file:file rw_file_perms;
+
+# Allow vendor_hal_xiaomi_motor_default to set motor properties
+set_prop(vendor_hal_xiaomi_motor_default, vendor_motor_prop)
+
+# Motor HAL wants to search on /mnt/vendor
+allow vendor_hal_xiaomi_motor_default mnt_vendor_file:dir search;
